@@ -62,7 +62,7 @@ const useStyles = makeStyles({
   root: {
     overflow: "hidden",
     display: "flex",
-    height: "600px",
+    height: "100%", // 占满父容器高度
   },
   nav: {
     minWidth: "260px",
@@ -108,8 +108,11 @@ const Reports = bundleIcon(
 
 type DrawerType = Required<DrawerProps>["type"];
 
+import { useNavigate } from 'react-router-dom';
+
 export const Basic = (): JSXElement => {
   const styles = useStyles();
+  const navigate = useNavigate();
 
   const typeLableId = useId("type-label");
   const linkLabelId = useId("link-label");
@@ -123,7 +126,12 @@ export const Basic = (): JSXElement => {
   // Tabster prop used to restore focus to the navigation trigger for overlay nav drawers
   const restoreFocusTargetAttributes = useRestoreFocusTarget();
 
-  const linkDestination = enabledLinks ? "https://www.bing.com" : "";
+  const handleNavItemClick = (path: string) => {
+    return (event: React.MouseEvent) => {
+      event.preventDefault();
+      navigate(path);
+    };
+  };
 
   return (
     <div className={styles.root}>
@@ -145,30 +153,48 @@ export const Basic = (): JSXElement => {
           <AppItem
             icon={<PersonCircle32Regular />}
             as="a"
-            href={linkDestination}
+            href="/"
+            onClick={handleNavItemClick("/")}
           >
             Contoso HR
           </AppItem>
-          <NavItem href={linkDestination} icon={<Dashboard />} value="1">
+          <NavItem 
+            href="/dashboard" 
+            icon={<Dashboard />} 
+            value="1"
+            onClick={handleNavItemClick("/dashboard")}
+          >
             Dashboard
           </NavItem>
-          <NavItem href={linkDestination} icon={<Announcements />} value="2">
+          <NavItem 
+            href="/announcements" 
+            icon={<Announcements />} 
+            value="2"
+            onClick={handleNavItemClick("/announcements")}
+          >
             Announcements
           </NavItem>
           <NavItem
-            href={linkDestination}
+            href="/employees" 
             icon={<EmployeeSpotlight />}
             value="3"
+            onClick={handleNavItemClick("/employees")}
           >
             Employee Spotlight
           </NavItem>
-          <NavItem icon={<Search />} href={linkDestination} value="4">
+          <NavItem 
+            icon={<Search />} 
+            href="/search" 
+            value="4"
+            onClick={handleNavItemClick("/search")}
+          >
             Profile Search
           </NavItem>
           <NavItem
             icon={<PerformanceReviews />}
-            href={linkDestination}
+            href="/reviews" 
             value="5"
+            onClick={handleNavItemClick("/reviews")}
           >
             Performance Reviews
           </NavItem>
@@ -178,20 +204,20 @@ export const Basic = (): JSXElement => {
               Job Postings
             </NavCategoryItem>
             <NavSubItemGroup>
-              <NavSubItem href={linkDestination} value="7">
+              <NavSubItem href="/openings" value="7" onClick={handleNavItemClick("/openings")}>
                 Openings
               </NavSubItem>
-              <NavSubItem href={linkDestination} value="8">
+              <NavSubItem href="/submissions" value="8" onClick={handleNavItemClick("/submissions")}>
                 Submissions
               </NavSubItem>
             </NavSubItemGroup>
           </NavCategory>
-          <NavItem icon={<Interviews />} value="9">
+          <NavItem icon={<Interviews />} value="9" onClick={handleNavItemClick("/interviews")}>
             Interviews
           </NavItem>
 
           <NavSectionHeader>Benefits</NavSectionHeader>
-          <NavItem icon={<HealthPlans />} value="10">
+          <NavItem icon={<HealthPlans />} value="10" onClick={handleNavItemClick("/health-plans")}>
             Health Plans
           </NavItem>
           <NavCategory value="11">
@@ -199,17 +225,17 @@ export const Basic = (): JSXElement => {
               Retirement
             </NavCategoryItem>
             <NavSubItemGroup>
-              <NavSubItem href={linkDestination} value="13">
+              <NavSubItem href="/retirement-info" value="13" onClick={handleNavItemClick("/retirement-info")}>
                 Plan Information
               </NavSubItem>
-              <NavSubItem href={linkDestination} value="14">
+              <NavSubItem href="/fund-performance" value="14" onClick={handleNavItemClick("/fund-performance")}>
                 Fund Performance
               </NavSubItem>
             </NavSubItemGroup>
           </NavCategory>
 
           <NavSectionHeader>Learning</NavSectionHeader>
-          <NavItem icon={<TrainingPrograms />} value="15">
+          <NavItem icon={<TrainingPrograms />} value="15" onClick={handleNavItemClick("/training")}>
             Training Programs
           </NavItem>
           <NavCategory value="16">
@@ -217,19 +243,19 @@ export const Basic = (): JSXElement => {
               Career Development
             </NavCategoryItem>
             <NavSubItemGroup>
-              <NavSubItem href={linkDestination} value="17">
+              <NavSubItem href="/career-paths" value="17" onClick={handleNavItemClick("/career-paths")}>
                 Career Paths
               </NavSubItem>
-              <NavSubItem href={linkDestination} value="18">
+              <NavSubItem href="/career-planning" value="18" onClick={handleNavItemClick("/career-planning")}>
                 Planning
               </NavSubItem>
             </NavSubItemGroup>
           </NavCategory>
           <NavDivider />
-          <NavItem target="_blank" icon={<Analytics />} value="19">
+          <NavItem target="_blank" icon={<Analytics />} value="19" onClick={handleNavItemClick("/workforce-data")}>
             Workforce Data
           </NavItem>
-          <NavItem href={linkDestination} icon={<Reports />} value="20">
+          <NavItem href="/reports" icon={<Reports />} value="20" onClick={handleNavItemClick("/reports")}>
             Reports
           </NavItem>
         </NavDrawerBody>

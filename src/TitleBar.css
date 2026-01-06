@@ -1,0 +1,107 @@
+/* 标题栏样式 */
+#titlebar {
+    display: flex;
+    height: 35px;
+    width: 100%;
+    background-color: var(--vscode-editor-background);
+    border-bottom: 1px solid var(--vscode-sideBar-border);
+}
+
+/* 拖拽区域 */
+#drag-region {
+    width: 100%;
+    height: 100%;
+    -webkit-app-region: drag;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+}
+
+/* 窗口标题 */
+#window-title {
+    color: var(--vscode-foreground);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 14px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+}
+
+/* 确保返回按钮能响应点击 */
+#window-title button.back-button {
+    -webkit-app-region: no-drag !important;
+    pointer-events: auto !important;
+    margin-right: 8px;
+    position: relative;
+    z-index: 9999;
+    cursor: pointer;
+}
+
+/* 确保返回按钮内部元素也能响应点击 */
+#window-title button.back-button * {
+    -webkit-app-region: no-drag !important;
+    pointer-events: auto !important;
+}
+
+/* 确保返回按钮可以接受点击事件 */
+#window-title button.back-button:hover {
+    opacity: 0.8;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+#window-title button.back-button:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 122, 204, 0.5);
+}
+
+/* 窗口控制区域 */
+#window-controls {
+    display: flex;
+    gap: 5px;
+}
+
+/* 确保工具栏按钮正确显示 */
+#window-controls .fui-Toolbar {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    -webkit-app-region: no-drag;
+}
+
+#window-controls .fui-ToolbarGroup {
+    gap: 0;
+    -webkit-app-region: no-drag;
+}
+
+#window-controls .fui-ToolbarButton {
+    width: 40px;
+    height: 35px;
+    border-radius: 0;
+    -webkit-app-region: no-drag;
+    cursor: pointer;
+    position: relative;
+    z-index: 10;
+}
+
+#window-controls .fui-ToolbarButton:hover {
+    background-color: var(--vscode-list-hoverBackground);
+}
+
+#window-controls .fui-ToolbarButton[data-icon="Dismiss24Regular"]:hover {
+    background-color: #ff4757;
+    color: white;
+}
+
+/* 确保按钮内部元素也能响应点击 */
+#window-controls .fui-ToolbarButton * {
+    -webkit-app-region: no-drag;
+    pointer-events: auto;
+}
+
+/* 确保标题栏在窗口最大化时没有边距问题 */
+@media (-webkit-min-device-pixel-ratio: 2) {
+    #drag-region {
+        padding: 0 15px;
+    }
+}
